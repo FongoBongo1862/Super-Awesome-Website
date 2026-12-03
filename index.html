@@ -552,7 +552,8 @@
           role: "Independent Designer & Builder — Personal Project",
           timeline: "In Progress",
           status: "Completing Design Stage",
-          imageUrl: "", // Paste full assembly CAD or exploded view URL here
+          imageUrl: "assets/diesel-engine.gif",
+          imageFit: "contain",
           placeholderLabel: "Drop full assembly CAD or exploded view URL in PORTFOLIO_DATA",
           blueprintType: "engine",
           summary:
@@ -766,7 +767,7 @@
           <div class="cad-visual-box relative ${heightClass} w-full bg-canvas-tint overflow-hidden border-b border-canvas-border">
             <img src="${project.imageUrl}"
                  alt="${project.title}"
-                 class="w-full h-full object-cover"
+                 class="w-full h-full ${project.imageFit === "contain" ? "object-contain" : "object-cover"}"
                  onerror="this.parentElement.innerHTML = '<div class=\\'w-full h-full cad-placeholder-bg flex flex-col items-center justify-center p-4 text-center\\'><span class=\\'font-mono text-xs text-ink-muted\\'>Image unavailable — check path in PORTFOLIO_DATA</span></div>'" />
           </div>
         `;
