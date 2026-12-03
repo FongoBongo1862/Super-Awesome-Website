@@ -136,13 +136,12 @@
       --cad-h-line: rgba(244, 184, 206, 0.11);
     }
 
-    /* Subtle periwinkle & pastel pink drafting grid background for hero */
+    /* Subtle diagonal drafting grid background for hero */
     .blueprint-grid {
       background-color: rgb(var(--canvas-default));
       background-image:
-        linear-gradient(to right, var(--grid-v-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-h-line) 1px, transparent 1px);
-      background-size: 84px 84px;
+        repeating-linear-gradient(45deg, var(--grid-v-line) 0 1px, transparent 1px 84px),
+        repeating-linear-gradient(-45deg, var(--grid-h-line) 0 1px, transparent 1px 84px);
     }
 
     /* Tinted drafting grid for CAD/media placeholders */
@@ -469,15 +468,6 @@
     </div>
   </div>
 
-  <!-- Toast Notification (for Copy Email action) -->
-  <div id="toast-notification"
-       class="no-print fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-md bg-canvas-tint text-ink border border-periwinkle-border text-sm font-medium shadow-lg">
-    <svg class="w-4 h-4 text-blush-dark" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-    </svg>
-    <span id="toast-message">Copied to clipboard</span>
-  </div>
-
   <!-- ===================================================================
        PORTFOLIO DATA & DYNAMIC RENDERING ENGINE
        =================================================================== -->
@@ -498,8 +488,6 @@
         name: "Nathan Gaston",
         headline: "Mechanical Engineering Student | Liquid Rocket Propulsion & Engine Design",
         location: "Seattle, WA | San Diego, CA",
-        email: "nathanmgaston@gmail.com",
-        phone: "619-379-4838",
         linkedin: "http://www.linkedin.com/in/nathan-gaston-06053141b",
         summary:
           "First-year Mechanical Engineering student at Seattle University focused on liquid rocket propulsion, leading design of a nitrous oxide/IPA liquid rocket engine as Liquid Fuel Lead for the Aerospace Aviation Club. Hands-on aerospace manufacturing experience in quoting, CAD review, and precision metrology, plus a record of leading teams on technical projects."
@@ -520,7 +508,8 @@
           role: "Liquid Fuel Lead — Aerospace Aviation Club, Seattle University",
           timeline: "2026 – Present",
           status: "Design Phase → Static Fire Early 2027",
-          imageUrl: "", // Paste CAD render or cross-section URL here (e.g. "assets/rocket-cad.png")
+          imageUrl: "assets/valves.png",
+          imageFit: "contain", // Paste CAD render or cross-section URL here (e.g. "assets/rocket-cad.png")
           placeholderLabel: "Drop CAD cross-section, pintle injector render, or P&ID URL in PORTFOLIO_DATA",
           blueprintType: "rocket",
           summary:
@@ -542,6 +531,41 @@
               "Selected a pintle injector architecture for robust atomization and machinability; integrated valve layout, combustion chamber, and nozzle interfaces to streamline assembly and test-stand mounting.",
             nextSteps:
               "Finalize CAD cross-sections, P&ID plumbing schematic, and chamber/nozzle sizing notes ahead of design freeze, machining, cold-flow checks, and early 2027 static fire."
+          },
+          confidentialityNote: ""
+        },
+        {
+          id: "dual-motor-rocket",
+          title: "Dual Motor Solid Rocket",
+          category: "Propulsion",
+          role: "Independent Designer & Builder — Personal Project",
+          timeline: "2026 Sep – 2026 Oct",
+          status: "Completed (Failure)",
+          galleryImages: [
+            { url: "assets/solid-rocket.gif", alt: "Exploded CAD animation of the dual-motor solid rocket" },
+            { url: "assets/solid-rocket-launch.jpg", alt: "Dual-motor solid rocket in flight" }
+          ],
+          placeholderLabel: "Drop CAD cross-section, pintle injector render, or P&ID URL in PORTFOLIO_DATA",
+          blueprintType: "rocket",
+          summary:
+            "Designed, Built, And Flew a dual-motor solid rocket with a 3d printed fincore, noze, and motor mounts; flight ended in failure due to an ignitor failure in the second motor. The asymetrical thrust from the single motor caused the rocket to complete two cartwheels before hitting the ground, follwed bt a successful grounded parachute deploy",
+          specs: [
+            { label: "Motor Type", value: "2x C-5 Estes" },
+            { label: "Propellants", value: "Sugar Solid Fuel" },
+            { label: "Body Material", value: "Cardboard" },
+            { label: "Max Altitude & Cartwheels Done", value: "10Ft, 2x Cartwheels" }
+          ],
+          highlights: [
+            "Using CAD to design a dual-motor solid rocket with a 3D-printed airframe and custom nozzle.",
+            "Designed motormounts, ignition systems, and recovery mechanisms."
+          ],
+          caseStudy: {
+            requirements:
+              "Design and build a dual-motor solid rocket with a 3D-printed airframe, capable of stable flight and recovery.",
+            decisions:
+              "Doual motor configuration dramatically lowered the center of gravity and forced a advanced fin design to maintain stability",
+            nextSteps:
+              "Currently not being pursued, but lessons learned will be applied to future solid rocket designs."
           },
           confidentialityNote: ""
         },
@@ -585,7 +609,8 @@
           role: "Engineering Intern — Survival Systems International (SSI), San Diego, CA",
           timeline: "Jan 2026 – Feb 2026",
           status: "Completed Internship",
-          imageUrl: "", // Optional: add a non-proprietary process diagram or shop metrology visual
+          imageUrl: "assets/ssiimage.png", // Optional: add a non-proprietary process diagram or shop metrology visual
+          imageFit: "contain",
           placeholderLabel: "Process overview visual slot (proprietary aerospace CAD omitted)",
           blueprintType: "metrology",
           summary:
@@ -762,6 +787,21 @@
      * or the theme-aware periwinkle & pastel pink drafting placeholder slot.
      */
     function renderVisualSlot(project, heightClass = "h-48") {
+      if (project.galleryImages && project.galleryImages.length > 0) {
+        return `
+          <div class="cad-visual-box relative ${heightClass} w-full grid grid-cols-2 overflow-hidden border-b border-canvas-border">
+            ${project.galleryImages.map(image => `
+              <div class="min-w-0 min-h-0 overflow-hidden bg-canvas-tint border-r border-canvas-border last:border-r-0">
+                <img src="${image.url}"
+                     alt="${image.alt}"
+                     class="w-full h-full object-contain"
+                     onerror="this.parentElement.innerHTML = '<div class=\\'w-full h-full flex items-center justify-center p-2 text-center font-mono text-[10px] text-ink-muted\\'>Image unavailable</div>'" />
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
       if (project.imageUrl && project.imageUrl.trim() !== "") {
         return `
           <div class="cad-visual-box relative ${heightClass} w-full bg-canvas-tint overflow-hidden border-b border-canvas-border">
@@ -828,22 +868,8 @@
               ${profile.location}
             </span>
 
-            <a href="mailto:${profile.email}" class="inline-flex items-center gap-1.5 text-ink hover:text-periwinkle transition-colors">
-              <svg class="w-4 h-4 text-periwinkle" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-              </svg>
-              ${profile.email}
-            </a>
-
-            <a href="tel:${profile.phone.replace(/[^0-9]/g, '')}" class="inline-flex items-center gap-1.5 text-ink hover:text-periwinkle transition-colors">
-              <svg class="w-4 h-4 text-periwinkle" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-              </svg>
-              ${profile.phone}
-            </a>
-
             <a href="${profile.linkedin}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-periwinkle hover:underline">
-              LinkedIn Profile &rarr;
+              LinkedIn &rarr;
             </a>
           </div>
 
@@ -856,14 +882,10 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
               </svg>
             </a>
-            <a href="mailto:${profile.email}"
+            <a href="${profile.linkedin}" target="_blank" rel="noopener noreferrer"
                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-blush-soft text-blush-ink border border-blush-border text-sm font-semibold hover:bg-blush/25 transition-colors">
-              Email Me
+              LinkedIn
             </a>
-            <button onclick="copyEmail()"
-                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-canvas-surface text-ink-muted border border-canvas-border text-sm font-medium hover:border-periwinkle-border hover:text-ink transition-colors cursor-pointer">
-              Copy Email
-            </button>
           </div>
         </div>
       `;
@@ -1046,13 +1068,13 @@
               ${education.degree} &bull; ${education.school} (${education.graduation})
             </p>
             <p class="text-sm text-ink-muted mt-1">
-              ${profile.location} &bull; ${profile.email} &bull; ${profile.phone}
+              ${profile.location}
             </p>
           </div>
           <div class="no-print flex flex-wrap items-center gap-3">
-            <a href="mailto:${profile.email}"
+            <a href="assets/Nathan_Gaston_CAeroRes_OnePage-v3.docx" download
                class="px-4 py-2 rounded-md bg-periwinkle-dark text-white text-sm font-semibold hover:brightness-110 transition-all">
-              Email Me
+              Download Resume
             </a>
             <a href="${profile.linkedin}" target="_blank" rel="noopener noreferrer"
                class="px-4 py-2 rounded-md bg-canvas-surface border border-canvas-border text-ink text-sm font-semibold hover:bg-periwinkle-soft hover:border-periwinkle-border transition-colors">
@@ -1152,7 +1174,7 @@
     });
 
     // ===================================================================
-    // UTILITIES: ONE-CLICK PDF EXPORT & COPY EMAIL
+    // UTILITIES: ONE-CLICK PDF EXPORT
     // ===================================================================
     function renderPDFResume() {
       const { profile, education, projects, experience, skills } = PORTFOLIO_DATA;
@@ -1164,7 +1186,7 @@
             <div class="pdf-name">${profile.name}</div>
             <div class="pdf-headline">${profile.headline}</div>
             <div class="pdf-contact">
-              ${profile.location} &bull; ${profile.email} &bull; ${profile.phone} &bull;
+              ${profile.location} &bull;
               <a href="${profile.linkedin}">LinkedIn</a>
             </div>
             <div class="pdf-education">
@@ -1218,36 +1240,6 @@
     function exportPortfolioPDF() {
       closeProjectModal();
       window.print();
-    }
-
-    function copyEmail() {
-      const email = PORTFOLIO_DATA.profile.email;
-      const showToast = () => {
-        const toast = document.getElementById("toast-notification");
-        document.getElementById("toast-message").textContent = `Copied ${email}`;
-        toast.classList.remove("hidden");
-        toast.classList.add("flex");
-        setTimeout(() => {
-          toast.classList.add("hidden");
-          toast.classList.remove("flex");
-        }, 2400);
-      };
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(showToast).catch(() => fallbackCopy(email, showToast));
-      } else {
-        fallbackCopy(email, showToast);
-      }
-    }
-
-    function fallbackCopy(text, callback) {
-      const tempInput = document.createElement("textarea");
-      tempInput.value = text;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand("copy");
-      document.body.removeChild(tempInput);
-      callback();
     }
 
     // ===================================================================
