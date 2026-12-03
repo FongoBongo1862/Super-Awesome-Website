@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nathan Gaston | Mechanical &amp; Aerospace Engineering Portfolio</title>
+
+  <!-- Google Fonts: Inter for crisp UI/body text & JetBrains Mono for technical specs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          borderRadius: {
+            sm: 'var(--radius-sm)',
+            md: 'var(--radius-md)',
+            lg: 'var(--radius-lg)',
+          },
+          colors: {
+            plum: {
+              DEFAULT: '#232036',
+              muted: '#595570',
+            },
+            periwinkle: {
+              DEFAULT: '#7B8CDE',
+              dark: '#6373D6',
+              soft: '#F3F5FD',
+              border: '#D7DDF7',
+            },
+            blush: {
+              DEFAULT: '#F4B8CE',
+              dark: '#E68BB0',
+              soft: '#FDF2F6',
+              border: '#F3D9E5',
+            },
+            canvas: {
+              DEFAULT: '#232124',
+              tint: '#F6F4FB',
+              border: '#E6DFF2',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtly filleted corner scale: crisp engineering chamfer/fillet feel */
+    :root {
+      --radius-sm: 1px;  /* Skill tags, status badges, metadata chips */
+      --radius-md: 2px;  /* Buttons, spec boxes, callout strips */
+      --radius-lg: 5px;  /* Cards, project panels, modal dialog, CAD frames */
+    }
+
+    /* Subtle periwinkle & pastel pink drafting grid background for hero */
+    .blueprint-grid {
+      background-color: #232124;
+      background-image:
+        linear-gradient(to right, rgba(123, 140, 222, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244, 184, 206, 0.14) 1px, transparent 1px);
+      background-size: 84px 84px;
+    }
+
+    /* Soft tinted drafting grid for CAD/media placeholders */
+    .cad-placeholder-bg {
+      background: linear-gradient(135deg, #F6F4FB 0%, #FDF2F7 100%);
+      background-image:
+        linear-gradient(to right, rgba(123, 140, 222, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(230, 139, 176, 0.14) 1px, transparent 1px),
+        linear-gradient(135deg, #F6F4FB 0%, #FDF2F7 100%);
+      background-size: 20px 20px, 20px 20px, 100% 100%;
+    }
+
+    /* Screen-only vs Print-only helpers */
+    .print-only {
+      display: none;
+    }
+
+    /* =====================================================================
+       DEDICATED PRINT / ONE-CLICK PDF EXPORT STYLES
+       Produces a clean, recruiter-ready engineering portfolio document
+       ===================================================================== */
+    @media print {
+      @page {
+        size: letter;
+        margin: 0.5in;
+      }
+
+      body {
+        background: #221f24 !important;
+        color: #232036 !important;
+        font-size: 10pt !important;
+        line-height: 1.45 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      /* Hide interactive screen-only controls */
+      .no-print,
+      #navbar,
+      #filter-bar,
+      #case-study-modal,
+      #toast-notification {
+        display: none !important;
+      }
+
+      /* Reveal full inline case-study details for PDF */
+      .print-only {
+        display: block !important;
+      }
+
+      /* Flatten containers & remove shadows for crisp print output */
+      .blueprint-grid {
+        background: #221f24 !important;
+        border-bottom: 4px solid #7B8CDE !important;
+        padding-top: 0 !important;
+        padding-bottom: 14pt !important;
+      }
+
+      main, section, footer {
+        padding-top: 10pt !important;
+        padding-bottom: 10pt !important;
+      }
+
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #E6DFF2 !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        margin-bottom: 12pt !important;
+      }
+
+      .print-avoid-break {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      /* Stack project cards 1-column in print so full case studies read cleanly */
+      #projects-grid {
+        display: block !important;
+      }
+
+      .cad-visual-box {
+        height: 115px !important;
+      }
+
+      a {
+        text-decoration: none !important;
+        color: #6373D6 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-plum font-sans antialiased selection:bg-blush-soft selection:text-plum">
+
+  <!-- ===================================================================
+       STICKY TOP NAVIGATION BAR (Hidden in Print / PDF)
+       =================================================================== -->
+  <header id="navbar" class="no-print sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-canvas-border">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand / Name -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-8 h-8 rounded-md bg-gradient-to-br from-periwinkle to-blush-dark text-white flex items-center justify-center font-mono font-bold text-sm tracking-tight shadow-xs group-hover:from-periwinkle-dark group-hover:to-blush-dark transition-all">
+          NG
+        </div>
+        <span id="nav-name" class="font-bold text-plum text-base sm:text-lg tracking-tight">Nathan Gaston</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-plum-muted">
+        <a href="#projects" class="hover:text-periwinkle-dark transition-colors">Projects</a>
+        <a href="#experience" class="hover:text-periwinkle-dark transition-colors">Experience</a>
+        <a href="#skills" class="hover:text-periwinkle-dark transition-colors">Skills</a>
+        <a href="#contact" class="hover:text-periwinkle-dark transition-colors">Contact</a>
+      </nav>
+
+      <!-- Action Buttons: LinkedIn + One-Click PDF Export -->
+      <div class="flex items-center gap-2.5">
+        <a id="nav-linkedin" href="#" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-sm font-medium text-plum-muted hover:text-periwinkle-dark hover:bg-periwinkle-soft transition-colors">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+          LinkedIn
+        </a>
+
+        <button onclick="exportPortfolioPDF()"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-periwinkle-dark text-white text-sm font-semibold shadow-sm hover:bg-periwinkle active:scale-[0.99] transition-all cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>Export Portfolio PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================
+       HERO SECTION (Dynamically populated from PORTFOLIO_DATA)
+       =================================================================== -->
+  <section id="top" class="blueprint-grid border-b border-canvas-border">
+    <div id="hero-container" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+      <!-- Populated by renderHero() -->
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       MAIN CONTENT
+       =================================================================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+
+    <!-- FEATURED PROJECTS SECTION -->
+    <section id="projects" class="scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-blush-dark font-semibold mb-1.5">Hardware &amp; Engineering Work</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-plum tracking-tight">Featured Projects</h2>
+        </div>
+
+        <!-- Interactive Category Filter Pills (Hidden in Print) -->
+        <div id="filter-bar" class="no-print flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by category">
+          <!-- Populated by renderFilters() -->
+        </div>
+      </div>
+
+      <!-- Responsive Project Cards Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Populated by renderProjects() -->
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & LEADERSHIP TIMELINE -->
+    <section id="experience" class="scroll-mt-20">
+      <div class="mb-8">
+        <p class="font-mono text-xs uppercase tracking-widest text-blush-dark font-semibold mb-1.5">Industry &amp; Service</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-plum tracking-tight">Experience &amp; Leadership</h2>
+      </div>
+
+      <div id="experience-list" class="space-y-5">
+        <!-- Populated by renderExperience() -->
+      </div>
+    </section>
+
+    <!-- SKILLS MATRIX -->
+    <section id="skills" class="scroll-mt-20 print-avoid-break">
+      <div class="mb-8">
+        <p class="font-mono text-xs uppercase tracking-widest text-blush-dark font-semibold mb-1.5">Capabilities &amp; Tooling</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-plum tracking-tight">Skills Matrix</h2>
+      </div>
+
+      <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Populated by renderSkills() -->
+      </div>
+    </section>
+
+    <!-- CONTACT & FOOTER -->
+    <footer id="contact" class="scroll-mt-20 pt-8 border-t border-canvas-border print-avoid-break">
+      <div id="contact-container">
+        <!-- Populated by renderFooter() -->
+      </div>
+    </footer>
+  </main>
+
+  <!-- ===================================================================
+       INTERACTIVE CASE STUDY MODAL (Screen Only)
+       =================================================================== -->
+  <div id="case-study-modal"
+       class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-plum/60 backdrop-blur-sm"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="modal-title"
+       onclick="handleModalBackdropClick(event)">
+    <div class="bg-white w-full max-w-3xl max-h-[90vh] rounded-lg shadow-2xl border border-canvas-border flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-canvas-tint border-b border-canvas-border flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="modal-category" class="font-mono text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-sm bg-blush-soft text-plum border border-blush-border"></span>
+          <span id="modal-status" class="font-mono text-xs text-plum-muted truncate"></span>
+        </div>
+        <button onclick="closeProjectModal()"
+                aria-label="Close case study"
+                class="p-2 rounded-md text-plum-muted hover:text-plum hover:bg-periwinkle-soft transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div id="modal-body" class="p-6 sm:p-8 overflow-y-auto space-y-6">
+        <!-- Populated dynamically when a project card is clicked -->
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-3.5 bg-canvas-tint border-t border-canvas-border flex items-center justify-between gap-4">
+        <span class="text-xs text-plum-muted font-mono">Tip: Use "Export Portfolio PDF" to save all case studies cleanly.</span>
+        <button onclick="closeProjectModal()"
+                class="px-4 py-2 rounded-md bg-periwinkle-dark text-white text-sm font-medium hover:bg-periwinkle transition-colors cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (for Copy Email action) -->
+  <div id="toast-notification"
+       class="no-print fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-md bg-plum text-white text-sm font-medium shadow-lg">
+    <svg class="w-4 h-4 text-blush" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-message">Copied to clipboard</span>
+  </div>
+
+  <!-- ===================================================================
+       PORTFOLIO DATA & DYNAMIC RENDERING ENGINE
+       =================================================================== -->
+  <script>
+    /**
+     * ===================================================================
+     * PORTFOLIO_DATA — SINGLE SOURCE OF TRUTH
+     * ===================================================================
+     * To update your portfolio, add a new project, or swap in CAD renders:
+     *   1. Edit the fields below.
+     *   2. To add a real image to any project, paste the image path or URL
+     *      into `imageUrl` (e.g., "images/rocket-injector-cad.png").
+     *      Leave `imageUrl: ""` to show the clean aerospace blueprint placeholder.
+     *   3. Save the file — the webpage AND the PDF export update automatically!
+     */
+    const PORTFOLIO_DATA = {
+      profile: {
+        name: "Nathan Gaston",
+        headline: "Mechanical Engineering Student | Liquid Rocket Propulsion & Engine Design",
+        location: "Seattle, WA | San Diego, CA",
+        email: "nathanmgaston@gmail.com",
+        phone: "619-379-4838",
+        linkedin: "http://www.linkedin.com/in/nathan-gaston-06053141b",
+        summary:
+          "First-year Mechanical Engineering student at Seattle University focused on liquid rocket propulsion, leading design of a nitrous oxide/IPA liquid rocket engine as Liquid Fuel Lead for the Aerospace Aviation Club. Hands-on aerospace manufacturing experience in quoting, CAD review, and precision metrology, plus a record of leading teams on technical projects."
+      },
+
+      education: {
+        school: "Seattle University",
+        location: "Seattle, WA",
+        degree: "Bachelor of Science in Mechanical Engineering",
+        graduation: "Expected May 2030"
+      },
+
+      projects: [
+        {
+          id: "liquid-rocket-engine",
+          title: "1 kN N₂O / IPA Liquid Rocket Engine",
+          category: "Propulsion",
+          role: "Liquid Fuel Lead — Aerospace Aviation Club, Seattle University",
+          timeline: "2026 – Present",
+          status: "Design Phase → Static Fire Early 2027",
+          imageUrl: "", // Paste CAD render or cross-section URL here (e.g. "assets/rocket-cad.png")
+          placeholderLabel: "Drop CAD cross-section, pintle injector render, or P&ID URL in PORTFOLIO_DATA",
+          blueprintType: "rocket",
+          summary:
+            "Lead of liquid fuel team in designing a 1 kN nitrous oxide (N₂O) and isopropyl alcohol (IPA) liquid rocket engine, the school's first; manufacturing and static-fire testing planned for early 2027.",
+          specs: [
+            { label: "Thrust", value: "1 kN" },
+            { label: "Propellants", value: "N₂O / IPA" },
+            { label: "Injector", value: "Pintle" },
+            { label: "Target Test", value: "Early 2027" }
+          ],
+          highlights: [
+            "Leading the liquid fuel team on Seattle University's first liquid bipropellant rocket engine program.",
+            "Collaborated on the valve layout, pintle injection system, combustion chamber, and nozzle geometry."
+          ],
+          caseStudy: {
+            requirements:
+              "Deliver a safe, manufacturable 1 kN N₂O/IPA liquid rocket engine suitable for student-led fabrication and static-fire testing in early 2027.",
+            decisions:
+              "Selected a pintle injector architecture for robust atomization and machinability; integrated valve layout, combustion chamber, and nozzle interfaces to streamline assembly and test-stand mounting.",
+            nextSteps:
+              "Finalize CAD cross-sections, P&ID plumbing schematic, and chamber/nozzle sizing notes ahead of design freeze, machining, cold-flow checks, and early 2027 static fire."
+          },
+          confidentialityNote: ""
+        },
+        {
+          id: "diesel-ci-engine",
+          title: "Diesel Compression-Ignition Combustion Engine",
+          category: "Internal Combustion",
+          role: "Independent Designer & Builder — Personal Project",
+          timeline: "In Progress",
+          status: "Completing Design Stage",
+          imageUrl: "", // Paste full assembly CAD or exploded view URL here
+          placeholderLabel: "Drop full assembly CAD or exploded view URL in PORTFOLIO_DATA",
+          blueprintType: "engine",
+          summary:
+            "Designing, manufacturing, and building a diesel compression-ignition combustion engine from the ground up; currently completing the design stage.",
+          specs: [
+            { label: "Type", value: "Compression-Ignition" },
+            { label: "Fuel", value: "33% Starting Fluid 47% Kerosene 20% Two-Stroke Oil" },
+            { label: "Scope", value: "Design → Manufacture → Build" },
+            { label: "Phase", value: "Finishing Design" }
+          ],
+          highlights: [
+            "Full ground-up mechanical design of a compression-ignition internal combustion engine.",
+            "Developing manufacturability plans, tolerances, and machining sequences for upcoming fabrication and assembly."
+          ],
+          caseStudy: {
+            requirements:
+              "Design a self-igniting diesel compression-ignition engine from scratch with geometry tailored for in-house machining and reliable mechanical assembly.",
+            decisions:
+              "Balancing compression ratio, structural sealing, and standard tooling access during the CAD phase to minimize custom fixtures during fabrication.",
+            nextSteps:
+              "Complete final design review and tolerance stack-ups, generate part drawings, and transition into machining and bench assembly."
+          },
+          confidentialityNote: ""
+        },
+        {
+          id: "ssi-rfq-metrology",
+          title: "Aerospace RFQ & Precision Metrology Workflows",
+          category: "Manufacturing & Metrology",
+          role: "Engineering Intern — Survival Systems International (SSI), San Diego, CA",
+          timeline: "Jan 2026 – Feb 2026",
+          status: "Completed Internship",
+          imageUrl: "", // Optional: add a non-proprietary process diagram or shop metrology visual
+          placeholderLabel: "Process overview visual slot (proprietary aerospace CAD omitted)",
+          blueprintType: "metrology",
+          summary:
+            "Supported aerospace part and assembly bidding, CAD review, and precision blade-edge inspection workflows.",
+          specs: [
+            { label: "RFQs Prepared", value: "10+" },
+            { label: "Platforms", value: "V-22 & MV-75" },
+            { label: "Tools", value: "Verisurf / Romer Arm" },
+            { label: "ERP", value: "Syteline" }
+          ],
+          highlights: [
+            "Prepared 10+ Requests for Quotation (RFQs), reviewing technical data packages and CAD models/drawings to estimate shop and CNC time, materials, coating, heat treating, and labor — including a complex assembly with specialty grommets and seals.",
+            "Performed CAD inspections to support quoting and inspected foam blade edges for the V-22 and MV-75 using precision measurement tools."
+          ],
+          caseStudy: {
+            requirements:
+              "Produce accurate, timely aerospace manufacturing cost estimates and verify part geometry against engineering tolerances.",
+            decisions:
+              "Cross-checked CAD models directly against technical data packages and coordinated with manufacturing and engineering teams to keep bid timelines aligned.",
+            nextSteps:
+              "Applying DFM, GD&T, and cost-estimation fundamentals directly to student propulsion and personal engine fabrication."
+          },
+          confidentialityNote:
+            "Process overview only — proprietary aerospace drawings and hardware omitted for confidentiality."
+        },
+        {
+          id: "ballpark-sun-shield",
+          title: "Ballpark Sun-Shielding Installation",
+          category: "Leadership",
+          role: "Project Lead — Scouting America",
+          timeline: "Completed",
+          status: "On Time & Within Budget",
+          imageUrl: "", // Paste before/after build photo URL here
+          placeholderLabel: "Drop installation photo or structural sketch URL in PORTFOLIO_DATA",
+          blueprintType: "structure",
+          summary:
+            "Planned, designed, and built a sun-shielding installation over ballpark seating, purchasing materials and leading 20 volunteers over a 4-hour build, completed on time and within budget.",
+          specs: [
+            { label: "Team Size", value: "20 Volunteers" },
+            { label: "Build Duration", value: "4 Hours" },
+            { label: "Result", value: "On Time & Within Budget" }
+          ],
+          highlights: [
+            "Owned end-to-end execution: structural planning, bill of materials, procurement, and site coordination.",
+            "Directed 20 volunteers across parallel workstreams to finish installation safely within a 4-hour window."
+          ],
+          caseStudy: {
+            requirements:
+              "Provide durable overhead sun protection for ballpark spectators while meeting budget limits and a strict single-day build window.",
+            decisions:
+              "Pre-staged materials and divided volunteers into dedicated assembly and mounting teams to eliminate bottlenecks during the 4-hour build.",
+            nextSteps:
+              "Delivered completed structure to the community venue on schedule and under budget."
+          },
+          confidentialityNote: ""
+        }
+      ],
+
+      experience: [
+        {
+          role: "Engineering Intern",
+          organization: "Survival Systems International (SSI)",
+          location: "San Diego, CA",
+          dates: "January 2026 – February 2026",
+          type: "Industry Experience",
+          bullets: [
+            "Collaborated with manufacturing and engineering teams on aerospace part and assembly bids, improving cross-department communication to keep bid timelines accurate.",
+            "Prepared 10+ Requests for Quotation (RFQs), reviewing technical data packages and CAD models/drawings and writing cost estimates covering shop and CNC time, materials, coating, heat treating, and labor; researched and quoted a complex assembly with specialty grommets and seals.",
+            "Performed CAD inspections to support quoting and inspected foam blade edges for the V-22 and MV-75 using precision measurement tools."
+          ]
+        },
+        {
+          role: "Wait Staff Manager and Volunteer",
+          organization: "The Princess Project",
+          location: "San Diego, CA",
+          dates: "2023 – 2026",
+          type: "Operations & Leadership",
+          bullets: [
+            "Managed a team of 10+ wait staff and directed operations during high-volume, multi-day charity events across 100+ hours of service.",
+            "Served hundreds of guests and volunteers, creating a welcoming, high-energy environment.",
+            "Coordinated food preparation, kitchen logistics, and full venue setup and teardown for events that funded formal wear for over 100 local students."
+          ]
+        },
+        {
+          role: "Retreat Leader and Motivational Speaker",
+          organization: "Student Leadership & Mentorship",
+          location: "",
+          dates: "Leadership Activity",
+          type: "Leadership",
+          bullets: [
+            "Facilitated retreat programs for groups of 50+ students, delivering motivational presentations and mentoring participants."
+          ]
+        }
+      ],
+
+      skills: {
+        technical: [
+          "Onshape",
+          "SolidWorks",
+          "AutoCAD",
+          "Verisurf",
+          "Romer Arm (portable CMM)",
+          "Mastercam (familiarity)",
+          "Syteline ERP",
+          "Microsoft Excel",
+          "Google Suite"
+        ],
+        professional: [
+          "Public speaking",
+          "Team leadership",
+          "Customer service",
+          "Project coordination"
+        ]
+      }
+    };
+
+    // ===================================================================
+    // STATE
+    // ===================================================================
+    let activeCategory = "All";
+
+    // ===================================================================
+    // SVG BLUEPRINT PLACEHOLDER GENERATOR
+    // ===================================================================
+    function getBlueprintSVG(type) {
+      const svgs = {
+        rocket: `
+          <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" stroke-width="1.6">
+            <path d="M32 6 C38 14 40 24 40 34 L24 34 C24 24 26 14 32 6 Z" stroke="#6373D6" />
+            <path d="M24 34 L20 44 L44 44 L40 34" stroke="#6373D6" />
+            <path d="M27 44 L24 54 L40 54 L37 44" stroke="#E68BB0" />
+            <line x1="32" y1="2" x2="32" y2="60" stroke="#7B8CDE" stroke-dasharray="3 3" opacity="0.65" />
+            <circle cx="32" cy="24" r="3" stroke="#E68BB0" />
+          </svg>`,
+        engine: `
+          <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" stroke-width="1.6">
+            <rect x="20" y="10" width="24" height="22" rx="2" stroke="#6373D6" />
+            <line x1="20" y1="16" x2="44" y2="16" stroke="#E68BB0" />
+            <line x1="20" y1="21" x2="44" y2="21" stroke="#E68BB0" />
+            <line x1="32" y1="32" x2="32" y2="46" stroke="#6373D6" />
+            <circle cx="32" cy="48" r="7" stroke="#6373D6" />
+            <circle cx="32" cy="48" r="2.5" stroke="#E68BB0" />
+            <line x1="12" y1="48" x2="52" y2="48" stroke="#7B8CDE" stroke-dasharray="3 3" opacity="0.65" />
+          </svg>`,
+        metrology: `
+          <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" stroke-width="1.6">
+            <circle cx="32" cy="32" r="20" stroke="#7B8CDE" stroke-dasharray="4 3" />
+            <circle cx="32" cy="32" r="10" stroke="#6373D6" />
+            <line x1="32" y1="6" x2="32" y2="58" stroke="#E68BB0" opacity="0.7" />
+            <line x1="6" y1="32" x2="58" y2="32" stroke="#E68BB0" opacity="0.7" />
+            <circle cx="32" cy="32" r="2.5" fill="#6373D6" />
+          </svg>`,
+        structure: `
+          <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" stroke-width="1.6">
+            <polygon points="8,26 56,26 50,14 14,14" stroke="#6373D6" />
+            <line x1="14" y1="26" x2="14" y2="52" stroke="#6373D6" />
+            <line x1="50" y1="26" x2="50" y2="52" stroke="#6373D6" />
+            <line x1="14" y1="26" x2="32" y2="14" stroke="#E68BB0" opacity="0.85" />
+            <line x1="50" y1="26" x2="32" y2="14" stroke="#E68BB0" opacity="0.85" />
+            <line x1="8" y1="52" x2="56" y2="52" stroke="#7B8CDE" stroke-dasharray="3 3" opacity="0.65" />
+          </svg>`
+      };
+      return svgs[type] || svgs.metrology;
+    }
+
+    /**
+     * Renders either the user's real CAD/photo image (with fallback)
+     * or the soft pastel pink & periwinkle drafting placeholder slot.
+     */
+    function renderVisualSlot(project, heightClass = "h-48") {
+      if (project.imageUrl && project.imageUrl.trim() !== "") {
+        return `
+          <div class="cad-visual-box relative ${heightClass} w-full bg-canvas-tint overflow-hidden border-b border-canvas-border">
+            <img src="${project.imageUrl}"
+                 alt="${project.title}"
+                 class="w-full h-full object-cover"
+                 onerror="this.parentElement.innerHTML = '<div class=\\'w-full h-full cad-placeholder-bg flex flex-col items-center justify-center p-4 text-center\\'><span class=\\'font-mono text-xs text-plum-muted\\'>Image unavailable — check path in PORTFOLIO_DATA</span></div>'" />
+          </div>
+        `;
+      }
+
+      return `
+        <div class="cad-visual-box relative ${heightClass} w-full cad-placeholder-bg flex flex-col items-center justify-center p-5 text-center border-b border-canvas-border overflow-hidden">
+          <div class="absolute top-2.5 left-3 font-mono text-[10px] uppercase tracking-widest text-periwinkle-dark font-semibold">
+            CAD / MEDIA SLOT
+          </div>
+          <div class="absolute top-2.5 right-3 font-mono text-[10px] text-plum-muted">
+            ${project.timeline}
+          </div>
+          ${getBlueprintSVG(project.blueprintType)}
+          <p class="mt-2.5 max-w-xs font-mono text-[11px] text-plum-muted leading-snug">
+            ${project.placeholderLabel}
+          </p>
+        </div>
+      `;
+    }
+
+    // ===================================================================
+    // RENDER FUNCTIONS
+    // ===================================================================
+    function renderHero() {
+      const { profile, education } = PORTFOLIO_DATA;
+      document.getElementById("nav-name").textContent = profile.name;
+      document.getElementById("nav-linkedin").href = profile.linkedin;
+
+      document.getElementById("hero-container").innerHTML = `
+        <div class="max-w-4xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-white border border-blush-border shadow-xs mb-5">
+            <span class="w-2 h-2 rounded-[2px] bg-blush-dark"></span>
+            <span class="font-mono text-xs font-medium text-plum-muted">
+              ${education.school} &bull; ${education.degree} (${education.graduation})
+            </span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl font-extrabold text-plum tracking-tight leading-tight">
+            ${profile.name}
+          </h1>
+
+          <p class="mt-3 text-lg sm:text-xl font-semibold text-periwinkle-dark">
+            ${profile.headline}
+          </p>
+
+          <p class="mt-4 text-plum-muted text-base sm:text-lg leading-relaxed max-w-3xl">
+            ${profile.summary}
+          </p>
+
+          <!-- Contact Bar -->
+          <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-plum font-medium">
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-blush-dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              ${profile.location}
+            </span>
+
+            <a href="mailto:${profile.email}" class="inline-flex items-center gap-1.5 text-plum hover:text-periwinkle-dark transition-colors">
+              <svg class="w-4 h-4 text-periwinkle" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              ${profile.email}
+            </a>
+
+            <a href="tel:${profile.phone.replace(/[^0-9]/g, '')}" class="inline-flex items-center gap-1.5 text-plum hover:text-periwinkle-dark transition-colors">
+              <svg class="w-4 h-4 text-periwinkle" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              ${profile.phone}
+            </a>
+
+            <a href="${profile.linkedin}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-periwinkle-dark hover:underline">
+              LinkedIn Profile &rarr;
+            </a>
+          </div>
+
+          <!-- Quick Jump & CTA Buttons (Screen Only) -->
+          <div class="no-print mt-8 flex flex-wrap items-center gap-3">
+            <a href="#projects"
+               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-periwinkle-dark text-white text-sm font-semibold shadow-sm hover:bg-periwinkle transition-colors">
+              View Projects
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <a href="mailto:${profile.email}"
+               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-blush-soft text-plum border border-blush-border text-sm font-semibold hover:bg-blush/50 transition-colors">
+              Email Me
+            </a>
+            <button onclick="copyEmail()"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-white text-plum-muted border border-canvas-border text-sm font-medium hover:border-periwinkle-border hover:text-plum transition-colors cursor-pointer">
+              Copy Email
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFilters() {
+      const categories = ["All", "Propulsion", "Internal Combustion", "Manufacturing & Metrology", "Leadership"];
+      const filterBar = document.getElementById("filter-bar");
+
+      filterBar.innerHTML = categories.map(cat => {
+        const isActive = activeCategory === cat;
+        return `
+          <button onclick="setFilter('${cat}')"
+                  role="tab"
+                  aria-selected="${isActive}"
+                  class="px-3.5 py-1.5 rounded-md text-sm font-medium transition-all cursor-pointer ${
+                    isActive
+                      ? 'bg-periwinkle-dark text-white shadow-sm'
+                      : 'bg-white text-plum-muted border border-canvas-border hover:border-periwinkle-border hover:text-plum'
+                  }">
+            ${cat}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function setFilter(category) {
+      activeCategory = category;
+      renderFilters();
+      renderProjects();
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById("projects-grid");
+      const filtered = activeCategory === "All"
+        ? PORTFOLIO_DATA.projects
+        : PORTFOLIO_DATA.projects.filter(p => p.category === activeCategory);
+
+      grid.innerHTML = filtered.map(project => `
+        <article class="print-card group bg-white rounded-lg border border-canvas-border shadow-sm hover:shadow-md hover:border-periwinkle-border transition-all overflow-hidden flex flex-col">
+          <!-- Visual / CAD Slot -->
+          ${renderVisualSlot(project, "h-48")}
+
+          <!-- Card Body -->
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-sm bg-blush-soft text-plum border border-blush-border">
+                ${project.category}
+              </span>
+              <span class="font-mono text-xs text-plum-muted">
+                ${project.status}
+              </span>
+            </div>
+
+            <h3 class="text-xl font-bold text-plum group-hover:text-periwinkle-dark transition-colors">
+              ${project.title}
+            </h3>
+            <p class="text-xs font-medium text-plum-muted mt-1">
+              ${project.role}
+            </p>
+
+            <p class="mt-3 text-sm text-plum-muted leading-relaxed">
+              ${project.summary}
+            </p>
+
+            <!-- Spec Badges -->
+            <div class="mt-4 grid grid-cols-2 gap-2">
+              ${project.specs.map(spec => `
+                <div class="px-3 py-2 rounded-md bg-canvas-tint border border-canvas-border">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-plum-muted">${spec.label}</div>
+                  <div class="font-mono text-xs font-semibold text-plum mt-0.5">${spec.value}</div>
+                </div>
+              `).join("")}
+            </div>
+
+            ${project.confidentialityNote ? `
+              <p class="mt-3 text-[11px] italic text-plum-muted bg-blush-soft/70 px-3 py-1.5 rounded-md border border-blush-border">
+                ${project.confidentialityNote}
+              </p>
+            ` : ""}
+
+            <!-- PRINT-ONLY INLINE CASE STUDY DETAILS (Automatically shown in PDF export) -->
+            <div class="print-only mt-4 pt-3 border-t border-canvas-border space-y-2 text-xs text-plum-muted">
+              <div>
+                <strong class="text-plum uppercase font-mono text-[10px]">Key Highlights:</strong>
+                <ul class="list-disc pl-4 mt-1 space-y-0.5">
+                  ${project.highlights.map(h => `<li>${h}</li>`).join("")}
+                </ul>
+              </div>
+              <div>
+                <strong class="text-plum uppercase font-mono text-[10px]">Design Requirements:</strong>
+                <span>${project.caseStudy.requirements}</span>
+              </div>
+              <div>
+                <strong class="text-plum uppercase font-mono text-[10px]">Engineering Decisions:</strong>
+                <span>${project.caseStudy.decisions}</span>
+              </div>
+              <div>
+                <strong class="text-plum uppercase font-mono text-[10px]">Next Steps:</strong>
+                <span>${project.caseStudy.nextSteps}</span>
+              </div>
+            </div>
+
+            <!-- Screen-Only Action Button -->
+            <div class="no-print mt-5 pt-4 border-t border-canvas-border flex items-center justify-between">
+              <span class="font-mono text-xs text-plum-muted">${project.timeline}</span>
+              <button onclick="openProjectModal('${project.id}')"
+                      class="inline-flex items-center gap-1.5 text-sm font-semibold text-periwinkle-dark hover:text-plum transition-colors cursor-pointer">
+                View Case Study
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderExperience() {
+      const container = document.getElementById("experience-list");
+      container.innerHTML = PORTFOLIO_DATA.experience.map(item => `
+        <div class="print-card bg-white rounded-lg border border-canvas-border p-6 shadow-xs">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-3">
+            <div>
+              <h3 class="text-lg font-bold text-plum">${item.role}</h3>
+              <p class="text-sm font-medium text-plum-muted">
+                ${item.organization}${item.location ? ` &bull; ${item.location}` : ""}
+              </p>
+            </div>
+            <span class="font-mono text-xs font-medium text-periwinkle-dark bg-periwinkle-soft border border-periwinkle-border px-3 py-1 rounded-sm self-start sm:self-center">
+              ${item.dates}
+            </span>
+          </div>
+          <ul class="space-y-2 text-sm text-plum-muted list-disc pl-5 leading-relaxed">
+            ${item.bullets.map(b => `<li>${b}</li>`).join("")}
+          </ul>
+        </div>
+      `).join("");
+    }
+
+    function renderSkills() {
+      const { technical, professional } = PORTFOLIO_DATA.skills;
+      document.getElementById("skills-grid").innerHTML = `
+        <div class="print-card bg-white rounded-lg border border-canvas-border p-6 shadow-xs">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-widest text-periwinkle-dark mb-4">
+            Technical &amp; Engineering Tools
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            ${technical.map(skill => `
+              <span class="px-3 py-1.5 rounded-sm bg-periwinkle-soft/70 border border-periwinkle-border text-sm font-medium text-plum">
+                ${skill}
+              </span>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="print-card bg-white rounded-lg border border-canvas-border p-6 shadow-xs">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-widest text-blush-dark mb-4">
+            Leadership &amp; Professional
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            ${professional.map(skill => `
+              <span class="px-3 py-1.5 rounded-sm bg-blush-soft border border-blush-border text-sm font-medium text-plum">
+                ${skill}
+              </span>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFooter() {
+      const { profile, education } = PORTFOLIO_DATA;
+      document.getElementById("contact-container").innerHTML = `
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8">
+          <div>
+            <h2 class="text-xl font-bold text-plum">${profile.name}</h2>
+            <p class="text-sm text-plum-muted mt-1">
+              ${education.degree} &bull; ${education.school} (${education.graduation})
+            </p>
+            <p class="text-sm text-plum-muted mt-1">
+              ${profile.location} &bull; ${profile.email} &bull; ${profile.phone}
+            </p>
+          </div>
+          <div class="no-print flex flex-wrap items-center gap-3">
+            <a href="mailto:${profile.email}"
+               class="px-4 py-2 rounded-md bg-periwinkle-dark text-white text-sm font-semibold hover:bg-periwinkle transition-colors">
+              Email Me
+            </a>
+            <a href="${profile.linkedin}" target="_blank" rel="noopener noreferrer"
+               class="px-4 py-2 rounded-md bg-white border border-canvas-border text-plum text-sm font-semibold hover:bg-periwinkle-soft transition-colors">
+              LinkedIn
+            </a>
+            <button onclick="exportPortfolioPDF()"
+                    class="px-4 py-2 rounded-md bg-blush-soft border border-blush-border text-plum text-sm font-semibold hover:bg-blush/50 transition-colors cursor-pointer">
+              Export PDF
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ===================================================================
+    // CASE STUDY MODAL LOGIC
+    // ===================================================================
+    function openProjectModal(projectId) {
+      const project = PORTFOLIO_DATA.projects.find(p => p.id === projectId);
+      if (!project) return;
+
+      document.getElementById("modal-category").textContent = project.category;
+      document.getElementById("modal-status").textContent = `${project.timeline} • ${project.status}`;
+
+      document.getElementById("modal-body").innerHTML = `
+        <div>
+          <h3 id="modal-title" class="text-2xl font-bold text-plum">${project.title}</h3>
+          <p class="text-sm font-medium text-plum-muted mt-1">${project.role}</p>
+        </div>
+
+        <div class="rounded-lg overflow-hidden border border-canvas-border">
+          ${renderVisualSlot(project, "h-56")}
+        </div>
+
+        <!-- Specs Row -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          ${project.specs.map(spec => `
+            <div class="px-3 py-2.5 rounded-md bg-canvas-tint border border-canvas-border">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-plum-muted">${spec.label}</div>
+              <div class="font-mono text-xs font-semibold text-plum mt-0.5">${spec.value}</div>
+            </div>
+          `).join("")}
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-periwinkle-dark font-semibold mb-2">Overview &amp; Highlights</h4>
+          <p class="text-sm text-plum leading-relaxed mb-3">${project.summary}</p>
+          <ul class="space-y-1.5 text-sm text-plum-muted list-disc pl-5">
+            ${project.highlights.map(h => `<li>${h}</li>`).join("")}
+          </ul>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+          <div class="p-4 rounded-md bg-periwinkle-soft/50 border border-periwinkle-border">
+            <h5 class="font-mono text-[11px] uppercase tracking-wider text-plum font-semibold mb-1.5">Requirements</h5>
+            <p class="text-xs text-plum-muted leading-relaxed">${project.caseStudy.requirements}</p>
+          </div>
+          <div class="p-4 rounded-md bg-blush-soft/70 border border-blush-border">
+            <h5 class="font-mono text-[11px] uppercase tracking-wider text-plum font-semibold mb-1.5">Engineering Decisions</h5>
+            <p class="text-xs text-plum-muted leading-relaxed">${project.caseStudy.decisions}</p>
+          </div>
+          <div class="p-4 rounded-md bg-canvas-tint border border-canvas-border">
+            <h5 class="font-mono text-[11px] uppercase tracking-wider text-plum font-semibold mb-1.5">Next Steps</h5>
+            <p class="text-xs text-plum-muted leading-relaxed">${project.caseStudy.nextSteps}</p>
+          </div>
+        </div>
+
+        ${project.confidentialityNote ? `
+          <p class="text-xs italic text-plum-muted bg-blush-soft/70 px-3.5 py-2 rounded-md border border-blush-border">
+            ${project.confidentialityNote}
+          </p>
+        ` : ""}
+      `;
+
+      const modal = document.getElementById("case-study-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById("case-study-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function handleModalBackdropClick(event) {
+      if (event.target.id === "case-study-modal") {
+        closeProjectModal();
+      }
+    }
+
+    // Close modal on Escape key
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeProjectModal();
+    });
+
+    // ===================================================================
+    // UTILITIES: ONE-CLICK PDF EXPORT & COPY EMAIL
+    // ===================================================================
+    function exportPortfolioPDF() {
+      // Ensure all projects are visible before printing
+      if (activeCategory !== "All") {
+        setFilter("All");
+      }
+      closeProjectModal();
+      window.print();
+    }
+
+    function copyEmail() {
+      const email = PORTFOLIO_DATA.profile.email;
+      const tempInput = document.createElement("textarea");
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+
+      const toast = document.getElementById("toast-notification");
+      document.getElementById("toast-message").textContent = `Copied ${email}`;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2400);
+    }
+
+    // ===================================================================
+    // INITIALIZE PORTFOLIO ON LOAD
+    // ===================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      renderHero();
+      renderFilters();
+      renderProjects();
+      renderExperience();
+      renderSkills();
+      renderFooter();
+    });
+  </script>
+</body>
+</html>
