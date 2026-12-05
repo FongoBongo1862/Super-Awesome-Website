@@ -490,7 +490,7 @@
         location: "Seattle, WA | San Diego, CA",
         linkedin: "http://www.linkedin.com/in/nathan-gaston-06053141b",
         summary:
-          "First-year Mechanical Engineering student at Seattle University focused on liquid rocket propulsion, leading design of a nitrous oxide/IPA liquid rocket engine as Liquid Fuel Lead for the Aerospace Aviation Club. Hands-on aerospace manufacturing experience in quoting, CAD review, and precision metrology, plus a record of leading teams on technical projects."
+          "First-year Mechanical Engineering student at Seattle University focused on design and manufacturing, leading design of a nitrous oxide/IPA liquid rocket engine as Liquid Fuel Lead for the Aerospace Aviation Club. Hands-on aerospace manufacturing experience in quoting, CAD review, and precision metrology, plus a record of leading teams on technical projects."
       },
 
       education: {
@@ -517,7 +517,7 @@
           specs: [
             { label: "Thrust", value: "1 kN" },
             { label: "Propellants", value: "N₂O / IPA" },
-            { label: "Injector", value: "Pintle" },
+            { label: "Operating Pressure", value: "780 PSI" },
             { label: "Target Test", value: "Early 2027" }
           ],
           highlights: [
@@ -563,9 +563,9 @@
             requirements:
               "Design and build a dual-motor solid rocket with a 3D-printed airframe, capable of stable flight and recovery.",
             decisions:
-              "Doual motor configuration dramatically lowered the center of gravity and forced a advanced fin design to maintain stability",
+              "Dual motor configuration dramatically lowered the center of gravity and forced an unconventional fin design to maintain stability",
             nextSteps:
-              "Currently not being pursued, but lessons learned will be applied to future solid rocket designs."
+              "Currently not being pursued, But witout failure I would not ever be able to achive success"
           },
           confidentialityNote: ""
         },
@@ -605,19 +605,19 @@
         {
           id: "ssi-rfq-metrology",
           title: "Aerospace RFQ & Precision Metrology Workflows",
-          category: "Manufacturing & Metrology",
+          category: "Internship Experience",
           role: "Engineering Intern — Survival Systems International (SSI), San Diego, CA",
           timeline: "Jan 2026 – Feb 2026",
           status: "Completed Internship",
           imageUrl: "assets/ssiimage.png", // Optional: add a non-proprietary process diagram or shop metrology visual
           imageFit: "contain",
-          placeholderLabel: "Process overview visual slot (proprietary aerospace CAD omitted)",
+          placeholderLabel: "Process overview visual slot",
           blueprintType: "metrology",
           summary:
             "Supported aerospace part and assembly bidding, CAD review, and precision blade-edge inspection workflows.",
           specs: [
             { label: "RFQs Prepared", value: "10+" },
-            { label: "Platforms", value: "V-22 & MV-75" },
+            { label: "Platforms", value: "V-22, MV-75, H-53" },
             { label: "Tools", value: "Verisurf / Romer Arm" },
             { label: "ERP", value: "Syteline" }
           ],
@@ -633,8 +633,7 @@
             nextSteps:
               "Applying DFM, GD&T, and cost-estimation fundamentals directly to student propulsion and personal engine fabrication."
           },
-          confidentialityNote:
-            "Process overview only — proprietary aerospace drawings and hardware omitted for confidentiality."
+          
         },
         {
           id: "ballpark-sun-shield",
@@ -892,7 +891,7 @@
     }
 
     function renderFilters() {
-      const categories = ["All", "Propulsion", "Internal Combustion", "Manufacturing & Metrology", "Leadership"];
+      const categories = ["All", "Propulsion", "Internal Combustion", "Internship Experience", "Leadership"];
       const filterBar = document.getElementById("filter-bar");
 
       filterBar.innerHTML = categories.map(cat => {
@@ -1072,7 +1071,7 @@
             </p>
           </div>
           <div class="no-print flex flex-wrap items-center gap-3">
-            <a href="assets/Nathan_Gaston_CAeroRes_OnePage-v3.docx" download
+            <a href="assets/NathanGastonSuperAwesomeResumeV3.docx" download
                class="px-4 py-2 rounded-md bg-periwinkle-dark text-white text-sm font-semibold hover:brightness-110 transition-all">
               Download Resume
             </a>
