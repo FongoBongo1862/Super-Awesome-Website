@@ -674,6 +674,43 @@
           },
           
         },
+        {
+          id: "Personal Clipboard Project",
+          title: "Personal Clipboard Project",
+          category: "Personal Project",
+          role: "Independent Designer & Builder — Personal Project",
+          timeline: "Nov 2026",
+          status: "Completed",
+          galleryImages: [
+            { url: "assets/board.jpg", alt: "Exploded CAD animation of the dual-motor solid rocket" },
+            { url: "assets/boardgif.gif", alt: "Dual-motor solid rocket in flight" }
+          ],
+          imageUrl: "assets/valves.png",
+          imageFit: "contain",
+          placeholderLabel: "Drop CAD cross-section, pintle injector render, or P&ID URL in PORTFOLIO_DATA",
+          blueprintType: "rocket",
+          summary:
+            "Built a personal clipboard to get experience in hands-on engineering work and experience in the machine shop for my desil engine",
+          specs: [
+            { label: "Timeline", value: "1 Week" },
+            { label: "Cool", value: "Yes" },
+            { label: "Cut Myself", value: "Yes" },
+            { label: "Cool Art", value: "Yes" }
+          ],
+          highlights: [
+            "Designed and built a personal clipboard to gain hands-on engineering experience and practice machining skills.",
+            "Learned to use various machining tools and techniques in a engineering environment."
+          ],
+          caseStudy: {
+            requirements:
+              "Design and build a personal clipboard to gain hands-on engineering experience and practice machining skills.",
+            decisions:
+              "Had A issue with a incorectly bored hole, (the swivel mechanism was restricted and required a milled vally to allow assembly and movement) and had to make a correction to the design to make it work, and learned from my mistakes.",
+            nextSteps:
+              "Continue to practice machining skills and gain more hands-on engineering experience through personal projects and internships."
+          },
+          confidentialityNote: ""
+        },
         
       ],
 
@@ -900,7 +937,7 @@
     }
 
     function renderFilters() {
-      const categories = ["All", "Propulsion", "Internal Combustion", "Internship Experience", "Leadership"];
+      const categories = ["All", "Propulsion", "Internal Combustion", "Internship Experience",  "Personal Project"];
       const filterBar = document.getElementById("filter-bar");
 
       filterBar.innerHTML = categories.map(cat => {
